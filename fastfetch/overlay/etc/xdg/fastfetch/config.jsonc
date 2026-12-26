@@ -1,0 +1,39 @@
+// Configuración por omisión de fastfetch en CosmicOS. Vive dentro del paquete (etc/xdg/fastfetch) y clauncher
+// la hace visible con XDG_CONFIG_DIRS. Quien quiera otra pone la suya en ~/.config/fastfetch/config.jsonc
+// (dentro de la carpeta de datos de la tool), que tiene prioridad.
+// Solo ASCII y sin iconos: la consola de la imagen usa la fuente VGA del kernel.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "cosmicos.txt",
+    "color": { "1": "93", "2": "97", "3": "34" },
+    "padding": { "right": 3 }
+  },
+  "display": {
+    "separator": ": "
+  },
+  "modules": [
+    { "type": "custom", "format": "{#1}-- Hardware ---------------{#}" },
+    "host",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "display",
+    "battery",
+    { "type": "custom", "format": "{#1}-- Software ---------------{#}" },
+    "title",
+    "os",
+    "kernel",
+    "shell",
+    "terminal",
+    "terminalfont",
+    "packages",
+    "uptime",
+    "locale",
+    "break",
+    "colors"
+  ]
+}
